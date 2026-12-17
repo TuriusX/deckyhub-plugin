@@ -450,8 +450,7 @@ export const it: Record<MessageKey, string> = {
   "settings.itemsPerRow": "Elementi per riga",
   "settings.itemsPerRowAuto": "Automatico",
   "settings.showPluginIcons": "Mostra le icone dei plugin",
-  "settings.showPluginIconsHint":
-    "Carica le icone da siti esterni mentre navighi. Questi siti possono vedere il tuo indirizzo IP.",
+  "settings.showPluginIconsHint": "Se disponibili, mostra le icone del registro di DeckyHub al posto delle iniziali.",
   "settings.haptics": "Feedback aptico durante la navigazione",
   "settings.navSound": "Suono durante la navigazione",
   "settings.hideSupport": "Nascondi il pulsante di supporto allo sviluppo",

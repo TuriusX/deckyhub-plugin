@@ -440,7 +440,7 @@ export const tr: Record<MessageKey, string> = {
   "settings.itemsPerRow": "Satır başına öğe",
   "settings.itemsPerRowAuto": "Otomatik",
   "settings.showPluginIcons": "Eklenti simgelerini göster",
-  "settings.showPluginIconsHint": "Gezinirken simgeleri harici sitelerden yükler. Bu siteler IP adresini görebilir.",
+  "settings.showPluginIconsHint": "DeckyHub kayıt defterinde simge varsa baş harfler yerine simgeyi gösterir.",
   "settings.haptics": "Gezinirken dokunsal geri bildirim",
   "settings.navSound": "Gezinirken ses",
   "settings.hideSupport": "Geliştirmeyi destekle düğmesini gizle",

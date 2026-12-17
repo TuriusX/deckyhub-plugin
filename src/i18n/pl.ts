@@ -442,8 +442,7 @@ export const pl: Record<MessageKey, string> = {
   "settings.itemsPerRow": "Elementów w wierszu",
   "settings.itemsPerRowAuto": "Automatycznie",
   "settings.showPluginIcons": "Pokaż ikony wtyczek",
-  "settings.showPluginIconsHint":
-    "Podczas przeglądania ikony są pobierane z zewnętrznych stron. Te strony mogą zobaczyć Twój adres IP.",
+  "settings.showPluginIconsHint": "Jeśli w rejestrze DeckyHub są dostępne ikony, wyświetl je zamiast inicjałów.",
   "settings.haptics": "Wibracje podczas nawigacji",
   "settings.navSound": "Dźwięk podczas nawigacji",
   "settings.hideSupport": "Ukryj przycisk wsparcia projektu",

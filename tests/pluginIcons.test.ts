@@ -2,43 +2,34 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { pluginIcons } from "../src/pluginIcons";
 
-const entry = (repo: string, image: unknown) => ({
-  name: "Same name",
-  image_url: image,
-  versions: [{ artifact: "https://github.com/" + repo + "/releases/download/v1/Plugin.zip" }],
+const base = "https://raw.githubusercontent.com/mazillka/deckyhub-registry/refs/heads/";
+
+test("icons stay on the branch serving the index and distinguish same-name forks", () => {
+  for (const branch of ["main", "develop"]) {
+    const dir = base + branch + "/registry/";
+    const icons = pluginIcons(["owner/plugin", "fork/plugin"], dir + "icons.json");
+    assert.equal(icons?.get("owner/plugin"), dir + "icons/owner/plugin.png");
+    assert.equal(icons?.get("fork/plugin"), dir + "icons/fork/plugin.png");
+    assert.equal(icons?.get("other/plugin"), undefined);
+  }
 });
 
-test("match store images to the ZIP repository, keeping same-name forks separate", () => {
-  const icons = pluginIcons([
-    entry("Owner/Plugin", "https://example.org/icon.png"),
-    entry("Fork/Plugin", "https://example.org/other.png"),
-    null,
-    { name: "No assets", image_url: "https://example.org/image.png" },
-  ]);
-  assert.equal(icons?.get("owner/plugin"), "https://example.org/icon.png");
-  assert.equal(icons?.get("fork/plugin"), "https://example.org/other.png");
-  assert.equal(icons?.size, 2);
-});
-
-test("unavailable or malformed catalog data and unsuitable image URLs leave the initials", () => {
-  assert.equal(pluginIcons({}), null);
+test("an unavailable list, remote URLs and invalid paths cannot supply icon sources", () => {
+  const url = base + "main/registry/icons.json";
+  assert.equal(pluginIcons({}, url), null);
   const invalid = [
     null,
     {},
     "",
-    "data:image/png;base64,AA==",
-    "http://example.org/icon.png",
-    "https://",
-    "https://user:password@example.org/logo",
-    "https://127.0.0.1/a",
-    "https://[::1]/a",
-    "https://host.local/a",
-    "https://localhost/a",
-    "https://example.org:9999/a",
-    "https://opengraph.githubassets.com/a/author/project",
+    "https://other.example/icon",
+    "//other.example",
+    "a/../b",
+    "../x",
+    "a/..",
+    "a/.",
+    "a/%2e%2e",
+    "a/icon?x",
+    "a/p#x",
   ];
-  for (const value of invalid) assert.equal(pluginIcons([entry("owner/plugin", value)])?.size, 0);
-  const spoofed = entry("owner/plugin", "https://example.org/icon.png");
-  spoofed.versions[0].artifact = "https://example.org/owner/plugin/releases/download/v1/p.zip";
-  assert.equal(pluginIcons([spoofed])?.size, 0);
+  assert.equal(pluginIcons(invalid, url)?.size, 0);
 });

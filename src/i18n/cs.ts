@@ -438,8 +438,7 @@ export const cs: Record<MessageKey, string> = {
   "settings.itemsPerRow": "Položek na řádek",
   "settings.itemsPerRowAuto": "Automaticky",
   "settings.showPluginIcons": "Zobrazit ikony pluginů",
-  "settings.showPluginIconsHint":
-    "Při procházení se ikony načítají z externích webů. Tyto weby mohou vidět vaši IP adresu.",
+  "settings.showPluginIconsHint": "Pokud jsou v registru DeckyHub k dispozici ikony, zobrazit je místo iniciál.",
   "settings.haptics": "Haptická odezva při navigaci",
   "settings.navSound": "Zvuk při navigaci",
   "settings.hideSupport": "Skrýt tlačítko pro podporu vývoje",

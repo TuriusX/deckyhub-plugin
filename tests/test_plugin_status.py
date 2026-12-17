@@ -388,12 +388,13 @@ class PluginStatusTests(unittest.TestCase):
             self.assertEqual(asyncio.run(plugin.save_settings({"columnsPerRow": 0}))["columnsPerRow"], 0)
             self.assertEqual(asyncio.run(plugin.save_settings({"columnsPerRow": 5}))["columnsPerRow"], 0)
 
-    def test_plugin_icons_require_an_explicit_opt_in(self) -> None:
+    def test_registry_icons_default_on_and_respect_opt_out(self) -> None:
         with tempfile.TemporaryDirectory() as home:
             plugin = Plugin()
             plugin.settings_path = Path(home) / "settings.json"
+            self.assertIs(plugin._load_settings()["showPluginIcons"], True)
             plugin.settings_path.write_text(json.dumps({"haptics": False}), encoding="utf-8")
-            self.assertIs(plugin._load_settings()["showPluginIcons"], False)
+            self.assertIs(plugin._load_settings()["showPluginIcons"], True)
 
             for invalid in ("true", 1):
                 saved = asyncio.run(plugin.save_settings({"showPluginIcons": invalid}))

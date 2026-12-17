@@ -14,7 +14,7 @@ const DEFAULTS: Settings = {
   columnsPerRow: DEFAULT_COLUMNS_PER_ROW,
   githubToken: "",
   density: "default",
-  showPluginIcons: false,
+  showPluginIcons: true,
   haptics: true,
   navSound: true,
   quickAccessTab: true,

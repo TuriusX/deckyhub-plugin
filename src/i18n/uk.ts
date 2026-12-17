@@ -443,8 +443,7 @@ export const uk: Record<MessageKey, string> = {
   "settings.itemsPerRow": "Елементів у рядку",
   "settings.itemsPerRowAuto": "Авто",
   "settings.showPluginIcons": "Показувати значки плагінів",
-  "settings.showPluginIconsHint":
-    "Під час перегляду значки завантажуються зі сторонніх сайтів. Ці сайти можуть бачити вашу IP-адресу.",
+  "settings.showPluginIconsHint": "Якщо в реєстрі DeckyHub є значки, показувати їх замість ініціалів.",
   "settings.haptics": "Тактильний відгук під час навігації",
   "settings.navSound": "Звук під час навігації",
   "settings.hideSupport": "Приховати кнопку підтримки розробки",

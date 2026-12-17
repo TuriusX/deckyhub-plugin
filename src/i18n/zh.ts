@@ -409,7 +409,7 @@ export const zh: Record<MessageKey, string> = {
   "settings.itemsPerRow": "每行显示数量",
   "settings.itemsPerRowAuto": "自动",
   "settings.showPluginIcons": "显示插件图标",
-  "settings.showPluginIconsHint": "浏览时从外部网站加载图标。这些网站可以看到你的 IP 地址。",
+  "settings.showPluginIconsHint": "如果 DeckyHub 注册表中有图标，则用图标代替首字母。",
   "settings.haptics": "导航时的触觉反馈",
   "settings.navSound": "导航时的音效",
   "settings.hideSupport": "隐藏支持开发按钮",

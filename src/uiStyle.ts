@@ -22,6 +22,7 @@ const subscribe = (listener: () => void) => {
 export const useUiStyle = () => useSyncExternalStore(subscribe, () => current);
 
 // Manage opens outside the page's React tree, so it needs the same display preference as the cards.
+// Wait for the saved preference before starting any requests, including when the user opted out.
 let showPluginIcons = false;
 export function setShowPluginIcons(enabled: boolean) {
   if (enabled === showPluginIcons) return;
