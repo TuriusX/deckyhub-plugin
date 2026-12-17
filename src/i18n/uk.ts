@@ -442,6 +442,9 @@ export const uk: Record<MessageKey, string> = {
   "settings.densityLarge": "Великий",
   "settings.itemsPerRow": "Елементів у рядку",
   "settings.itemsPerRowAuto": "Авто",
+  "settings.showPluginIcons": "Показувати значки плагінів",
+  "settings.showPluginIconsHint":
+    "Під час перегляду значки завантажуються зі сторонніх сайтів. Ці сайти можуть бачити вашу IP-адресу.",
   "settings.haptics": "Тактильний відгук під час навігації",
   "settings.navSound": "Звук під час навігації",
   "settings.hideSupport": "Приховати кнопку підтримки розробки",

@@ -220,6 +220,59 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/?bridge=http://127.0.0.1:8643");
 });
 
+test("store icons are opt-in and only replace the initials once a square image loads", async ({ page }) => {
+  const app = mock(page);
+  const settings = (await bridgeCall(page, "get_settings")).result;
+  const catalog = "https://deckyhub.com/store/plugins.json";
+  const icon = "https://example.org/mako.png";
+  let reads = 0;
+  await page.route(catalog, (route) => {
+    reads++;
+    return route.fulfill({
+      json: [{ image_url: icon, versions: [{ artifact: makoRelease("v1", "a").assets[0].browser_download_url }] }],
+    });
+  });
+  const discover = async () => {
+    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
+    await browseAll(page, "MAKO");
+  };
+  const card = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
+  const initials = card.getByText("MD", { exact: true });
+  const image = card.locator('img[src="' + icon + '"]');
+  const classic = { ...settings, uiStyle: "default", registryChannel: "stable" };
+  try {
+    await bridgeCall(page, "save_settings", { ...classic, showPluginIcons: false });
+    await discover();
+    await expect(initials).toBeVisible();
+    expect(reads).toBe(0);
+    await bridgeCall(page, "save_settings", { ...classic, showPluginIcons: true });
+    for (const width of [32, 80, 0]) {
+      await page.route(icon, (route) =>
+        width
+          ? route.fulfill({
+              contentType: "image/svg+xml",
+              body: '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="32"/>',
+            })
+          : route.fulfill({ status: 404 }),
+      );
+      const request = page.waitForRequest(icon);
+      await discover();
+      expect((await request).headers().referer).toBeUndefined();
+      if (width === 32) {
+        await expect(image).toHaveCSS("opacity", "1");
+        await expect(initials).toHaveCount(0);
+      } else {
+        await expect(image).toHaveCount(0);
+        await expect(initials).toBeVisible();
+      }
+      await page.unroute(icon);
+    }
+    expect(reads).toBe(3); // One store list per fresh page, shared by all its cards.
+  } finally {
+    await bridgeCall(page, "save_settings", settings);
+  }
+});
+
 test("Quick Access navigation opens Discover", async ({ page }) => {
   const app = mock(page);
   const [discover, settings] = await Promise.all([

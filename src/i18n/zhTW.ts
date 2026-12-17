@@ -410,6 +410,8 @@ export const zhTW: Record<MessageKey, string> = {
   "settings.densityLarge": "大",
   "settings.itemsPerRow": "每列顯示數量",
   "settings.itemsPerRowAuto": "自動",
+  "settings.showPluginIcons": "顯示外掛圖示",
+  "settings.showPluginIconsHint": "瀏覽時從外部網站載入圖示。這些網站可以看到你的 IP 位址。",
   "settings.haptics": "瀏覽時的觸覺回饋",
   "settings.navSound": "瀏覽時的音效",
   "settings.hideSupport": "隱藏支持開發按鈕",

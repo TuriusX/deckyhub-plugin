@@ -21,6 +21,16 @@ const subscribe = (listener: () => void) => {
 
 export const useUiStyle = () => useSyncExternalStore(subscribe, () => current);
 
+// Manage opens outside the page's React tree, so it needs the same display preference as the cards.
+let showPluginIcons = false;
+export function setShowPluginIcons(enabled: boolean) {
+  if (enabled === showPluginIcons) return;
+  showPluginIcons = enabled;
+  listeners.forEach((listener) => listener());
+}
+
+export const useShowPluginIcons = () => useSyncExternalStore(subscribe, () => showPluginIcons);
+
 // A window's root (windows open outside the page, so they carry the style's class themselves).
 export const usePopClass = () => (useUiStyle() === "experimental" ? "deckyhub-pop deckyhub-exp" : "deckyhub-pop");
 

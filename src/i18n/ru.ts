@@ -441,6 +441,9 @@ export const ru: Record<MessageKey, string> = {
   "settings.densityLarge": "Крупный",
   "settings.itemsPerRow": "Элементов в строке",
   "settings.itemsPerRowAuto": "Авто",
+  "settings.showPluginIcons": "Показывать значки плагинов",
+  "settings.showPluginIconsHint":
+    "При просмотре значки загружаются со сторонних сайтов. Эти сайты могут видеть ваш IP-адрес.",
   "settings.haptics": "Тактильный отклик при навигации",
   "settings.navSound": "Звук при навигации",
   "settings.hideSupport": "Скрыть кнопку поддержки разработки",

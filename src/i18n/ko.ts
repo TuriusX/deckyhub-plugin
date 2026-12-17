@@ -437,6 +437,9 @@ export const ko: Record<MessageKey, string> = {
   "settings.densityLarge": "크게",
   "settings.itemsPerRow": "한 줄당 항목 수",
   "settings.itemsPerRowAuto": "자동",
+  "settings.showPluginIcons": "플러그인 아이콘 표시",
+  "settings.showPluginIconsHint":
+    "탐색할 때 외부 사이트에서 아이콘을 불러옵니다. 해당 사이트에서 사용자의 IP 주소를 볼 수 있습니다.",
   "settings.haptics": "탐색할 때 햅틱 피드백",
   "settings.navSound": "탐색할 때 효과음",
   "settings.hideSupport": "개발 후원 버튼 숨기기",

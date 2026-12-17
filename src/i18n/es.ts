@@ -449,6 +449,9 @@ export const es: Record<MessageKey, string> = {
   "settings.densityLarge": "Grande",
   "settings.itemsPerRow": "Elementos por fila",
   "settings.itemsPerRowAuto": "Automático",
+  "settings.showPluginIcons": "Mostrar iconos de plugins",
+  "settings.showPluginIconsHint":
+    "Carga iconos de sitios externos mientras navegas. Esos sitios pueden ver tu dirección IP.",
   "settings.haptics": "Respuesta háptica al navegar",
   "settings.navSound": "Sonido al navegar",
   "settings.hideSupport": "Ocultar el botón de apoyo al desarrollo",

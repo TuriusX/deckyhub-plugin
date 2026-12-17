@@ -438,6 +438,8 @@ export const en = {
   "settings.densityLarge": "Large",
   "settings.itemsPerRow": "Items Per Row",
   "settings.itemsPerRowAuto": "Auto",
+  "settings.showPluginIcons": "Show plugin icons",
+  "settings.showPluginIconsHint": "Load icons from external sites as you browse. Those sites can see your IP address.",
   "settings.haptics": "Haptic feedback when navigating",
   "settings.navSound": "Sound when navigating",
   "settings.hideSupport": 'Hide the "Support Development" button',

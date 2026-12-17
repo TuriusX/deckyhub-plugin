@@ -2,6 +2,7 @@ import { fetchNoCors } from "@decky/api";
 import { getSettings } from "./api";
 import { log } from "./log";
 import { createRawCache } from "./rawCache";
+import { pluginIcons } from "./pluginIcons";
 import { scanFor } from "./scanMatch";
 import type { Asset, PluginStats, UpdateChannel, VirusScan } from "./types";
 
@@ -101,6 +102,12 @@ export const fetchPluginStats = cachedRawJson<Record<string, PluginStats>>(
   (stats) => stats.plugins ?? {},
   {},
 );
+
+// One cached store list for all cards. Never fetch a manifest per repository or delay release checks for icons.
+export const fetchPluginIcons = cachedRawJson("plugins.json", pluginIcons, null, (file) => [
+  ...(registryChannel === "prerelease" ? [`https://deckyhub.com/develop/store/${file}`] : []),
+  `https://deckyhub.com/store/${file}`,
+]);
 
 // Videos about listed plugins (registry/videos.json, keyed by repo), read from the registry's source branch: main,
 // or develop first on the Pre-release channel. A missing file leaves them out.

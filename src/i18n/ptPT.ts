@@ -451,6 +451,9 @@ export const ptPT: Record<MessageKey, string> = {
   "settings.densityLarge": "Grande",
   "settings.itemsPerRow": "Itens por linha",
   "settings.itemsPerRowAuto": "Automático",
+  "settings.showPluginIcons": "Mostrar ícones dos plugins",
+  "settings.showPluginIconsHint":
+    "Carrega ícones de sites externos enquanto navega. Esses sites podem ver o seu endereço IP.",
   "settings.haptics": "Vibração ao navegar",
   "settings.navSound": "Som ao navegar",
   "settings.hideSupport": "Ocultar o botão de apoio ao desenvolvimento",
