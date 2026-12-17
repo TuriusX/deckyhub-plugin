@@ -429,6 +429,8 @@ export const tr: Record<MessageKey, string> = {
   "settings.aboutSource": "GitHub'da DeckyHub",
   "settings.thanks":
     "DeckyHub listesindeki birçok eklenti iki topluluk kataloğu sayesinde bulundu. Yazarlarına teşekkürler!",
+  "settings.thanksDecky":
+    "DeckyHub, Decky Loader için geliştirildi. Decky Loader ekibine ve katkıda bulunanlara teşekkürler!",
   "settings.catalogBy": "{name} - {author}",
   "settings.layout": "Düzen",
   "settings.density": "Arayüz",
@@ -446,9 +448,10 @@ export const tr: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "Kapalıyken DeckyHub'ı Decky'nin eklenti listesinden aç.",
   "settings.uiStyle": "Arayüz stili",
   "settings.uiStyleHint":
-    "Deneysel ve Deneysel V2 hâlâ geliştirme aşamasında. Bozuk olabilirler ve günlük kullanım için tasarlanmadılar. Bir şey ters giderse Varsayılan'ı seçin.",
-  "settings.uiStyleDefault": "Varsayılan",
-  "settings.uiStyleExperimental": "Deneysel",
+    "Kartlar ve Bölünmüş hâlâ geliştirme aşamasında. Bozuk olabilirler ve günlük kullanım için tasarlanmadılar. Bir şey ters giderse Klasik'i seçin.",
+  "settings.uiStyleDefault": "Klasik",
+  "settings.uiStyleExperimental": "Kartlar",
+  "settings.uiStyleSplit": "Bölünmüş",
   "search.noData": "Denetim veya tarama verisi yok: bu eklenti kayıt defterinde değil.",
   "search.inRegistry": "Kayıt defterinde: denetim ve tarama sonuçları Discover kartında.",
   "install.prerelease": "Bu bir ön sürüm; bitmemiş veya hatalı olabilir.",

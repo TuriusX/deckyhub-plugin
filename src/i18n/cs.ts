@@ -428,6 +428,7 @@ export const cs: Record<MessageKey, string> = {
   "settings.aboutSource": "DeckyHub na GitHubu",
   "settings.thanks":
     "Mnoho pluginů v seznamu DeckyHub bylo nalezeno díky dvěma komunitním katalogům. Děkujeme jejich autorům!",
+  "settings.thanksDecky": "DeckyHub je vytvořen pro Decky Loader. Děkujeme týmu Decky Loader a všem přispěvatelům!",
   "settings.catalogBy": "{name} od {author}",
   "settings.layout": "Rozložení",
   "settings.density": "Rozhraní",
@@ -445,9 +446,10 @@ export const cs: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "Když je vypnuto, otevírejte DeckyHub ze seznamu pluginů Decky.",
   "settings.uiStyle": "Styl rozhraní",
   "settings.uiStyleHint":
-    "Experimentální a Experimentální V2 jsou stále ve vývoji. Mohou být rozbité a nejsou určené pro každodenní použití. Pokud něco nefunguje, zvolte Výchozí.",
-  "settings.uiStyleDefault": "Výchozí",
-  "settings.uiStyleExperimental": "Experimentální",
+    "Styly Karty a Rozdělený jsou stále ve vývoji. Mohou být rozbité a nejsou určené pro každodenní použití. Pokud něco nefunguje, zvolte Klasický.",
+  "settings.uiStyleDefault": "Klasický",
+  "settings.uiStyleExperimental": "Karty",
+  "settings.uiStyleSplit": "Rozdělený",
   "search.noData": "Žádná data auditu ani skenů: tento plugin není v registru.",
   "search.inRegistry": "V registru: výsledky auditu a skenů jsou na jeho kartě v Discover.",
   "install.prerelease": "Je to předběžné vydání, takže může být nedokončené nebo chybné.",

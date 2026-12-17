@@ -439,6 +439,8 @@ export const es: Record<MessageKey, string> = {
   "settings.aboutSource": "DeckyHub en GitHub",
   "settings.thanks":
     "Muchos plugins de la lista de DeckyHub se encontraron gracias a dos catálogos de la comunidad. ¡Gracias a sus autores!",
+  "settings.thanksDecky":
+    "DeckyHub está hecho para Decky Loader. ¡Gracias al equipo de Decky Loader y a sus colaboradores!",
   "settings.catalogBy": "{name} de {author}",
   "settings.layout": "Vista",
   "settings.density": "Interfaz",
@@ -456,9 +458,10 @@ export const es: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "Si está desactivada, abre DeckyHub desde la lista de plugins de Decky.",
   "settings.uiStyle": "Estilo de interfaz",
   "settings.uiStyleHint":
-    "Experimental y Experimental V2 aún están en desarrollo. Pueden fallar y no están pensados para el uso diario. Elige Predeterminado si algo sale mal.",
-  "settings.uiStyleDefault": "Predeterminado",
-  "settings.uiStyleExperimental": "Experimental",
+    "Tarjetas y Dividido aún están en desarrollo. Pueden fallar y no están pensados para el uso diario. Elige Clásico si algo sale mal.",
+  "settings.uiStyleDefault": "Clásico",
+  "settings.uiStyleExperimental": "Tarjetas",
+  "settings.uiStyleSplit": "Dividido",
   "search.noData": "Sin datos de auditoría ni análisis: este plugin no está en el registro.",
   "search.inRegistry": "En el registro: sus resultados de auditoría y análisis están en su tarjeta de Discover.",
   "install.prerelease": "Es una versión preliminar, así que puede estar sin terminar o tener errores.",

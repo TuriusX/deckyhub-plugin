@@ -2138,6 +2138,8 @@ test("Experimental's list rows show the plugin's badges", async ({ page }) => {
     await app.getByRole("button", { name: /^All plugins/ }).click();
     await app.getByLabel("Sort").selectOption("downloads");
     const row = app.locator(".dh-exp-row").filter({ has: app.getByRole("heading", { name: "MAKO Decky" }) });
+    // Cards rows show the same counts as the other styles.
+    await expect(row).toContainText("↓ 10", { timeout: 30_000 });
     for (const badge of ["Runs as root", "Hidden code"])
       await expect(row.getByText(badge, { exact: true })).toBeVisible();
   } finally {
@@ -2610,6 +2612,7 @@ test("Settings' About thanks both plugin catalogs and links to them", async ({ p
     "Decky Plugins Explorer by SafetZahirovic",
     "Decky Extended Plugins by beallio",
     "DeckyHub on GitHub",
+    "Decky Loader by SteamDeckHomebrew",
   ]) {
     await app.getByRole("button", { name: label, exact: true }).click();
   }
@@ -2619,6 +2622,7 @@ test("Settings' About thanks both plugin catalogs and links to them", async ({ p
       "https://github.com/SafetZahirovic/decky-plugins-explorer",
       "https://github.com/beallio/decky-plugins-extended",
       "https://github.com/mazillka/deckyhub-plugin",
+      "https://github.com/SteamDeckHomebrew/decky-loader",
     ]);
 });
 
@@ -5518,4 +5522,22 @@ test("Settings offers the Large interface, which makes controls and text bigger"
   } finally {
     await bridgeCall(page, "save_settings", { columnsPerRow: 0, density: "default" });
   }
+});
+
+test("Search shows a catalog-only result's stars from stats.json, and none when unknown", async ({ page }) => {
+  // GitHub returns nothing, so every result comes from the catalog.
+  await page.route("https://api.github.com/search/repositories**", (route) => route.fulfill({ json: { items: [] } }));
+  await page.route("**/stats.json*", (route) =>
+    route.fulfill({ json: { plugins: { "mubaraknumann/unifideck": { stars: 7 } } } }),
+  );
+  await page.goto("/?preview=/deckyhub/search&bridge=http://127.0.0.1:8643");
+  const app = mock(page);
+  const row = (name: string) => app.getByRole("heading", { name }).locator("xpath=ancestor::*[.//button][1]");
+  await app.getByLabel("Search GitHub").fill("unifideck");
+  await app.getByLabel("Search GitHub").press("Enter");
+  await expect(row("mubaraknumann/unifideck")).toContainText("★ 7", { timeout: 30_000 });
+  await app.getByLabel("Search GitHub").fill("eugeniosegala/mako");
+  await app.getByLabel("Search GitHub").press("Enter");
+  await expect(row("eugeniosegala/MAKO")).toBeVisible({ timeout: 30_000 });
+  await expect(row("eugeniosegala/MAKO")).not.toContainText("★");
 });

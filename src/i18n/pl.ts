@@ -431,6 +431,8 @@ export const pl: Record<MessageKey, string> = {
   "settings.aboutSource": "DeckyHub na GitHubie",
   "settings.thanks":
     "Wiele wtyczek z listy DeckyHub znaleziono dzięki dwóm katalogom społeczności. Dziękujemy ich autorom!",
+  "settings.thanksDecky":
+    "DeckyHub powstał dla Decky Loader. Dziękujemy zespołowi Decky Loader i wszystkim współtwórcom!",
   "settings.catalogBy": "{name} – {author}",
   "settings.layout": "Układ",
   "settings.density": "Interfejs",
@@ -448,9 +450,10 @@ export const pl: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "Gdy wyłączona, otwieraj DeckyHub z listy wtyczek Decky.",
   "settings.uiStyle": "Styl interfejsu",
   "settings.uiStyleHint":
-    "Eksperymentalny i Eksperymentalny V2 są wciąż w trakcie tworzenia. Mogą nie działać poprawnie i nie są przeznaczone do codziennego użytku. Wybierz Domyślny, jeśli coś pójdzie nie tak.",
-  "settings.uiStyleDefault": "Domyślny",
-  "settings.uiStyleExperimental": "Eksperymentalny",
+    "Style Karty i Dzielony są wciąż w trakcie tworzenia. Mogą nie działać poprawnie i nie są przeznaczone do codziennego użytku. Wybierz Klasyczny, jeśli coś pójdzie nie tak.",
+  "settings.uiStyleDefault": "Klasyczny",
+  "settings.uiStyleExperimental": "Karty",
+  "settings.uiStyleSplit": "Dzielony",
   "search.noData": "Brak danych audytu i skanów: tej wtyczki nie ma w rejestrze.",
   "search.inRegistry": "W rejestrze: wyniki audytu i skanów są na jej karcie w Discover.",
   "install.prerelease": "To wersja przedpremierowa, więc może być niedokończona lub błędna.",
